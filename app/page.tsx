@@ -1,5 +1,5 @@
-import { StitchPortfolio } from "@/components/stitch-portfolio";
+import { Portfolio } from "@/components/portfolio/portfolio";
 
 export default function Home() {
-  return <StitchPortfolio />;
+  return <Portfolio />;
 }

@@ -1,0 +1,1058 @@
+/* Ported from redesign-reference.html. Light theme only: black, white, light grays. */
+
+.page {
+  --ink: #000;
+  --mid: #595959;
+  --soft: #767676;
+  --line: #e2e2e2;
+  --wash: #f5f5f5;
+  --bg: #fff;
+  --sans: var(--font-inter), system-ui, sans-serif;
+  --mono: var(--font-ibm-plex-mono), ui-monospace, Menlo, monospace;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Content width shared by nav, hero, rails and footer so every left edge lines up. */
+  --content: 1240px;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.7 var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: calc(var(--content) + 48px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- nav ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  gap: 12px;
+}
+
+.mark {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* .nav prefix: outranks `.page a { color: inherit }` above. */
+.nav .navLink {
+  display: inline-block;
+  margin-left: 20px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--soft);
+  transition: color 0.2s;
+}
+
+.nav .navLink:hover {
+  color: var(--ink);
+}
+
+/* ---------- hero + typing ---------- */
+
+.hero {
+  min-height: calc(100vh - 56px);
+  min-height: calc(100svh - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.h1 {
+  font: 900 clamp(64px, 13vw, 148px) / 0.92 var(--sans);
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.intro {
+  max-width: 66ch;
+  margin-top: 32px;
+  color: var(--mid);
+}
+
+/* A hidden copy holds the layout so nothing jumps while the live copy types. */
+.type {
+  position: relative;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.live {
+  position: absolute;
+  inset: 0;
+}
+
+.typed {
+  white-space: pre-wrap;
+}
+
+/* What screen readers get: the whole line, never the half-typed copy. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reduced motion: show the text as-is. */
+.static .ghost {
+  visibility: visible;
+}
+
+.static .live {
+  display: none;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 0.9em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: var(--ink);
+  animation: blink 1s steps(1) infinite;
+}
+
+.h1 .cursor {
+  width: 0.12em;
+  height: 0.78em;
+  vertical-align: baseline;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- shared bits ---------- */
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.btn {
+  position: relative;
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 12px var(--mono);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.page .btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.h2 {
+  font: 900 40px/1 var(--sans);
+  letter-spacing: -0.03em;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 14px;
+}
+
+.h3 {
+  font: 700 22px/1.3 var(--sans);
+  letter-spacing: -0.015em;
+}
+
+.list li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 20px;
+  color: var(--mid);
+  font-size: 13.5px;
+}
+
+.list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--soft);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin: 0 0 22px;
+}
+
+.stats strong {
+  display: block;
+  font: 900 34px/1.1 var(--sans);
+  letter-spacing: -0.03em;
+}
+
+.stats span {
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.tags i {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  font-size: 11px;
+  font-style: normal;
+}
+
+/* ---------- rails ---------- */
+
+.rail {
+  --gutter: max(40px, calc((100% - var(--content)) / 2));
+  border-top: 1px solid var(--line);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 28px var(--gutter) 0;
+}
+
+.head .h2 {
+  border: 0;
+  padding: 0;
+  font-size: 32px;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin bar under the heading that fills as the rail scrolls sideways. */
+.progress {
+  display: none;
+  height: 2px;
+  margin: 14px var(--gutter) 0;
+  background: var(--line);
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: 40px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel .h3 {
+  margin: 6px 0 12px;
+  font-size: 30px;
+}
+
+.panel p {
+  margin-bottom: 14px;
+  color: var(--mid);
+  font-size: 13px;
+}
+
+.panel .list {
+  margin-bottom: 8px;
+}
+
+.panel .list li {
+  font-size: 13px;
+}
+
+.panel .btn {
+  margin-top: 4px;
+}
+
+.panel .stats {
+  gap: 24px;
+  margin: 4px 0 16px;
+}
+
+.panel .stats strong {
+  font-size: 28px;
+}
+
+/* The project built during an internship, set off under the role. */
+.project {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.h4 {
+  margin: 4px 0 8px;
+  font: 700 20px/1.3 var(--sans);
+  letter-spacing: -0.015em;
+}
+
+.viz {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+
+/* The animated point-cloud player. Dark: a black stage. Light: ink on the page. */
+.tracking {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  height: auto;
+  background: #000;
+}
+
+.trackingLight {
+  background: transparent;
+}
+
+.vizTracking {
+  background: transparent;
+}
+
+/* The health grid stacks its 32 schema blocks four across on phones: taller. */
+@media (max-width: 899px) {
+  .healthCanvas {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* ---------- Buckets demo ---------- */
+/* Everything inside is placed in container units, so the scene scales to its box. */
+.bk {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  container-type: size;
+  font-size: 12px;
+  line-height: 1.45;
+  transition: opacity 0.5s;
+}
+
+.bkResetting {
+  opacity: 0;
+}
+
+.bk > * {
+  position: absolute;
+}
+
+.bkInput {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  height: 14cqh;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+}
+
+.bkThought {
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Each piece the model split out gets boxed, one after another. */
+.bkPiece {
+  padding: 1px 3px;
+  outline: 1px solid transparent;
+  transition: outline-color 0.3s, background 0.3s;
+}
+
+.bkPiece[data-on] {
+  outline-color: var(--ink);
+  background: var(--wash);
+}
+
+.bkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 6cqh;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.35s, transform 0.35s;
+  pointer-events: none;
+}
+
+.bkRow[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.bkAsk {
+  color: var(--ink);
+}
+
+.bkButtons {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.bkButton {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid var(--ink);
+  font-weight: 600;
+  font-size: 11px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.bkButton[data-pressed] {
+  animation: bk-press 1.6s steps(1) forwards;
+}
+
+@keyframes bk-press {
+  60% {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+
+.bkGhost {
+  border-color: var(--line);
+  color: var(--soft);
+}
+
+.bkColumn {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--wash);
+}
+
+.bkList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 1.5cqw;
+  transition: padding-top 0.7s var(--ease-out);
+}
+
+/* In-flow list items, unlike the flying new items. One line, truncated. */
+.bkList .bkCard {
+  position: static;
+  display: block;
+  line-height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bkHead {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  height: 37px;
+  align-items: center;
+  padding: 0 10px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+
+.bkCount {
+  font-weight: 400;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.bkCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 46px;
+  padding: 0 9px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  transition:
+    left 0.7s var(--ease-out),
+    top 0.7s var(--ease-out),
+    width 0.7s var(--ease-out),
+    opacity 0.4s;
+}
+
+.bkCard strong {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bkCard span {
+  font-size: 11px;
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Narrow screens: the columns are under 100px wide, so everything tightens. */
+@media (max-width: 600px) {
+  .bk {
+    font-size: 10.5px;
+  }
+
+  .bkThought {
+    font-size: 11px;
+  }
+
+  .bkInput {
+    padding: 0 10px;
+  }
+
+  .bkRow .label,
+  .bkAsk {
+    font-size: 9.5px;
+  }
+
+  .bkHead {
+    padding: 0 7px;
+  }
+
+  .bkCard {
+    padding: 0 6px;
+  }
+
+  .bkCard span {
+    font-size: 9.5px;
+  }
+}
+
+.bkOld {
+  border-color: var(--line);
+  color: var(--soft);
+}
+
+/* The misfiled item, mid-correction. */
+.bkMoving {
+  border-style: dashed;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.bkNote {
+  right: 4cqw;
+  bottom: 0;
+}
+
+@media (min-width: 900px) and (min-height: 620px) {
+  .bk {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+/* A single big figure fills its box edge to edge. */
+.vizFigure {
+  padding: 0;
+  border: 0;
+}
+
+.next {
+  align-self: stretch;
+  width: 100%;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  background: #000;
+  color: #fff;
+}
+
+.next {
+  container-type: inline-size;
+}
+
+/* One line, sized to the box: shorter figures cap at 140px, longer ones shrink. */
+.next strong {
+  font: 900 min(140px, calc(140cqi / var(--chars, 4))) / 1 var(--sans);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.next span {
+  font-size: 13px;
+  color: #bdbdbd;
+}
+
+@media (min-width: 900px) and (min-height: 620px) {
+  .pin {
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .progress {
+    display: block;
+  }
+
+  .track {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    will-change: transform;
+  }
+
+  .panel {
+    flex: 0 0 100%;
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 44px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+    border: 0;
+  }
+
+  .txt {
+    align-self: center;
+    min-height: 0;
+    max-height: 100%;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+
+  .viz {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .dg {
+    height: 100%;
+  }
+
+  .tracking {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+/* Pinned on a mid-width screen: a narrower text column leaves the diagram room
+   to keep its labels readable (see VIEWPORTS in diagram-rules.ts). */
+@media (min-width: 900px) and (max-width: 1279px) and (min-height: 620px) {
+  .panel {
+    grid-template-columns: minmax(280px, 300px) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .viz {
+    padding: 12px;
+  }
+}
+
+/* Pinned on a short laptop screen: tighten the text so a panel fits without
+   scrolling inside itself. */
+@media (min-width: 900px) and (min-height: 620px) and (max-height: 860px) {
+  .head {
+    padding-top: 20px;
+  }
+
+  .head .h2 {
+    font-size: 28px;
+  }
+
+  .progress {
+    margin-top: 10px;
+  }
+
+  .panel {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+
+  .panel .h3 {
+    margin: 4px 0 8px;
+    font-size: 24px;
+  }
+
+  .panel p,
+  .panel .list li {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .panel .stats {
+    margin: 2px 0 10px;
+  }
+
+  .panel .stats strong {
+    font-size: 24px;
+  }
+
+  .project {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .h4 {
+    margin: 2px 0 6px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 899px) {
+  .rail {
+    --gutter: 24px;
+  }
+
+  .viz {
+    justify-content: flex-start;
+    padding: 12px;
+    overflow-x: auto;
+  }
+
+  .vizFigure {
+    padding: 0;
+  }
+
+  .dg {
+    min-width: 540px;
+  }
+}
+
+/* ---------- panel entrance ---------- */
+/* Panels start out of view get `armed` from JS, then `shown` as they come in.
+   Panels already on screen, reduced motion and no-JS never get `armed`. */
+
+.armed .txt > *,
+.armed .viz {
+  opacity: 0;
+}
+
+.armed .txt > * {
+  transform: translateY(14px);
+}
+
+.armed .viz {
+  transform: translateY(20px);
+}
+
+.armed.shown .txt > *,
+.armed.shown .viz {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s var(--ease-out);
+}
+
+.armed.shown .txt > :nth-child(1) { transition-delay: 0.05s; }
+.armed.shown .txt > :nth-child(2) { transition-delay: 0.1s; }
+.armed.shown .txt > :nth-child(3) { transition-delay: 0.15s; }
+.armed.shown .txt > :nth-child(4) { transition-delay: 0.2s; }
+.armed.shown .txt > :nth-child(5) { transition-delay: 0.25s; }
+.armed.shown .txt > :nth-child(6) { transition-delay: 0.3s; }
+.armed.shown .txt > :nth-child(n + 7) { transition-delay: 0.35s; }
+.armed.shown .viz { transition-delay: 0.1s; }
+
+/* ---------- diagrams ---------- */
+
+.dg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.t {
+  font: 600 14px var(--mono);
+}
+
+.s {
+  font: 400 11px var(--mono);
+  fill: #555;
+}
+
+.l {
+  font: 400 11px var(--mono);
+  fill: #222;
+}
+
+.fl {
+  font: 400 10px var(--mono);
+  letter-spacing: 0.04em;
+  fill: #767676;
+}
+
+/*
+ * Draw-in, set by Diagram: `pre` hides everything, `on` plays it. Boxes outline
+ * then fill, text rises in, wires stroke on and their arrowheads land last.
+ * Each shape's --d comes from the generator. Without either class (server
+ * render, reduced motion) the diagram is simply drawn.
+ */
+.pre .box {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+}
+
+.pre .frame,
+.pre text {
+  opacity: 0;
+}
+
+.pre text {
+  transform: translateY(6px);
+}
+
+.pre .wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  marker-start: none;
+  marker-end: none;
+}
+
+.on .box {
+  stroke-dasharray: 1;
+  transition:
+    stroke-dashoffset 0.7s var(--ease-out) var(--d),
+    fill-opacity 0.45s ease calc(var(--d) + 0.35s);
+}
+
+.on .frame {
+  transition: opacity 0.6s ease var(--d);
+}
+
+.on text {
+  transition:
+    opacity 0.45s ease var(--d),
+    transform 0.6s var(--ease-out) var(--d);
+}
+
+.on .s {
+  transition-delay: calc(var(--d) + 0.06s);
+}
+
+.on .wire {
+  stroke-dasharray: 1;
+  /* The arrowheads flip back on halfway through, as the line arrives. */
+  transition:
+    stroke-dashoffset 0.55s ease-in-out var(--d),
+    marker-start 1.1s allow-discrete var(--d),
+    marker-end 1.1s allow-discrete var(--d);
+}
+
+/* ---------- corner brackets ---------- */
+
+.viz::before,
+.viz::after,
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: solid var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    inset 0.2s;
+}
+
+.viz::before {
+  top: 6px;
+  left: 6px;
+  border-width: 2px 0 0 2px;
+}
+
+.viz::after {
+  right: 6px;
+  bottom: 6px;
+  border-width: 0 2px 2px 0;
+}
+
+.viz:hover::before {
+  opacity: 1;
+  top: -5px;
+  left: -5px;
+}
+
+.viz:hover::after {
+  opacity: 1;
+  right: -5px;
+  bottom: -5px;
+}
+
+.btn::before,
+.btn::after {
+  width: 7px;
+  height: 7px;
+}
+
+.btn::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.btn::after {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  opacity: 1;
+  top: -5px;
+  left: -5px;
+}
+
+.btn:hover::after,
+.btn:focus-visible::after {
+  opacity: 1;
+  right: -5px;
+  bottom: -5px;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer .h2 {
+  border: 0;
+  font-size: clamp(32px, 6vw, 56px);
+}
+
+.now {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.now > div {
+  padding: 18px 20px;
+  border-left: 1px solid var(--line);
+}
+
+.now > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.status {
+  margin-top: 40px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 720px) {
+  .mark {
+    display: none;
+  }
+
+  .nav .navLink {
+    margin: 0;
+  }
+
+  .navLinks {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .now {
+    grid-template-columns: 1fr;
+  }
+
+  .now > div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+  }
+
+  .now > div:first-child {
+    border-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}

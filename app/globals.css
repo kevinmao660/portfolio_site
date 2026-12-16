@@ -1,162 +1,25 @@
-@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap");
 @import "tailwindcss";
 
 @theme inline {
   --color-background: #ffffff;
   --color-on-surface: #000000;
-  --color-on-surface-variant: #1a1a1a;
-  --color-primary: #000000;
-  --color-primary-container: #000000;
-  --color-outline: #000000;
-  --color-outline-variant: #000000;
-  --color-surface-container-low: #f5f5f5;
-  --color-surface-container-high: #ebebeb;
-  --color-surface-container: #f0f0f0;
-  --color-surface-container-lowest: #fafafa;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-headline: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-label: var(--font-ibm-plex-mono), ui-monospace, monospace;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
-  --radius-DEFAULT: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  /* Clears the sticky nav when jumping to a section. */
+  scroll-padding-top: 64px;
 }
 
 body {
   background-color: #ffffff;
   color: #000000;
-  font-family: var(--font-inter), sans-serif;
-}
-
-main > section[id] {
-  scroll-margin-top: 5.5rem;
-}
-
-main > section[id]:target {
-  animation: section-nav-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes section-nav-in {
-  from {
-    opacity: 0.88;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.nav-section-pulse {
-  animation: nav-link-pulse 0.55s ease-out;
-}
-
-@keyframes nav-link-pulse {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.06);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.ghost-grid {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.35;
-}
-
-.ghost-grid--spotlight {
-  opacity: 0.95;
-  -webkit-mask-image: radial-gradient(
-    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.22) 55%,
-    rgba(0, 0, 0, 0.04) 100%
-  );
-  mask-image: radial-gradient(
-    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.22) 55%,
-    rgba(0, 0, 0, 0.04) 100%
-  );
-}
-
-/* --- Minimal backdrop texture (no circles) --- */
-.space-backdrop {
-  overflow: hidden;
-}
-
-.space-stars {
-  position: absolute;
-  inset: 0;
-  opacity: 0.55;
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0)),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
-    linear-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    72px 72px,
-    72px 72px;
-  background-position:
-    0 0,
-    0 0,
-    0 0;
-}
-
-.material-symbols-outlined {
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 400,
-    "GRAD" 0,
-    "opsz" 24;
-}
-
-.typing-cursor::after {
-  content: "|";
-  animation: stitch-blink 1s step-end infinite;
-  color: #000000;
-}
-
-@keyframes stitch-blink {
-  from,
-  to {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-.bento-inner-shadow {
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  main > section[id]:target {
-    animation: none;
-  }
-
-  .nav-section-pulse {
-    animation: none;
-  }
-
-  .space-stars {
-    animation: none;
   }
 }

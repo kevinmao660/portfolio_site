@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${ibmPlexMono.variable} bg-background text-on-surface selection:bg-black selection:text-white overflow-x-hidden antialiased`}
+        className={`${inter.variable} ${ibmPlexMono.variable} bg-background text-on-surface selection:bg-black selection:text-white overflow-x-clip antialiased`}
       >
         {children}
         <Analytics />
