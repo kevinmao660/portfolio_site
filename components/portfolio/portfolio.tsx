@@ -42,16 +42,6 @@ function Stats({ stats }: { stats: Stat[] }) {
   );
 }
 
-function Bullets({ items }: { items: string[] }) {
-  return (
-    <ul className={styles.list}>
-      {items.map((b) => (
-        <li key={b}>{b}</li>
-      ))}
-    </ul>
-  );
-}
-
 function Panel({ panel }: { panel: RailPanel }) {
   const { visual, project } = panel;
   return (
@@ -62,14 +52,13 @@ function Panel({ panel }: { panel: RailPanel }) {
         <p>{panel.intro}</p>
         {panel.stats ? <Stats stats={panel.stats} /> : null}
         {panel.body?.map((p) => <p key={p}>{p}</p>)}
-        {panel.bullets ? <Bullets items={panel.bullets} /> : null}
         {project ? (
           <div className={styles.project}>
             <span className={styles.label}>Project</span>
             <h4 className={styles.h4}>{project.name}</h4>
             <p>{project.intro}</p>
             {project.stats ? <Stats stats={project.stats} /> : null}
-            {project.bullets ? <Bullets items={project.bullets} /> : null}
+            {project.body?.map((p) => <p key={p}>{p}</p>)}
           </div>
         ) : null}
         {panel.tags ? (
@@ -99,7 +88,7 @@ function Panel({ panel }: { panel: RailPanel }) {
         ) : visual.kind === "healthGrid" ? (
           <HealthGrid />
         ) : visual.kind === "tracking" ? (
-          <TrackingFigure label={visual.label} theme={visual.theme} />
+          <TrackingFigure theme={visual.theme} />
         ) : (
           <div className={styles.next}>
             <strong style={{ "--chars": Array.from(visual.value).length } as CSSProperties}>
@@ -125,8 +114,8 @@ export function Portfolio() {
         <div className={styles.wrap}>
           <b className={styles.mark}>{site.navMark}</b>
           <div className={styles.navLinks}>
+            <ScrambleLink href="#internships" text="Internships" />
             <ScrambleLink href="#projects" text="Projects" />
-            <ScrambleLink href="#experience" text="Internships" />
             <ScrambleLink href="#contact" text="Contact" />
           </div>
         </div>
@@ -140,14 +129,14 @@ export function Portfolio() {
           </header>
         </div>
 
-        <Rail id="projects" title="Projects">
-          {projects.map((p) => (
+        <Rail id="internships" title="Internships">
+          {internships.map((p) => (
             <Panel key={p.title} panel={p} />
           ))}
         </Rail>
 
-        <Rail id="experience" title="Internships">
-          {internships.map((p) => (
+        <Rail id="projects" title="Projects">
+          {projects.map((p) => (
             <Panel key={p.title} panel={p} />
           ))}
         </Rail>

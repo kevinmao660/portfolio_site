@@ -88,7 +88,7 @@ const BALL = (() => {
 })();
 const MAX_PARTICLES = 1600;
 
-export function TrackingFigure({ label, theme = "dark" }: { label: string; theme?: "dark" | "light" }) {
+export function TrackingFigure({ theme = "dark" }: { theme?: "dark" | "light" }) {
   const dark = theme === "dark";
   /** The ink colour as an "r,g,b" triple: white on the black stage, black on the page. */
   const INK = dark ? "255,255,255" : "0,0,0";
@@ -145,7 +145,6 @@ export function TrackingFigure({ label, theme = "dark" }: { label: string; theme
       return [w * 0.5 + (f * cx) / cz, h * 0.44 - (f * cy) / cz, cz] as const;
     }
 
-    let frame = 0;
 
     function draw(dt: number, elapsed: number) {
       // The camera circles him once every ORBIT_S seconds.
@@ -378,7 +377,7 @@ export function TrackingFigure({ label, theme = "dark" }: { label: string; theme
       }
       ctx!.fill();
 
-      // Detection box with corner brackets, and a little HUD.
+      // Detection boxes with corner brackets. No text: the brackets say "tracked".
       ctx!.globalCompositeOperation = "source-over";
       const pad = 14 * dpr;
       const bx = minX - pad;
@@ -416,17 +415,6 @@ export function TrackingFigure({ label, theme = "dark" }: { label: string; theme
         ctx!.lineTo(x, y + dy * bc);
       }
       ctx!.stroke();
-      ctx!.font = `${10 * dpr}px "IBM Plex Mono", ui-monospace, monospace`;
-      ctx!.fillStyle = `rgba(${INK},0.8)`;
-      // Under the box: the ball sits at the top, where its own tag goes.
-      ctx!.fillText("PLAYER 07 · 0.98", bx, by + bh + 16 * dpr);
-      ctx!.fillStyle = `rgba(${INK},0.6)`;
-      // Beside the ball's box, clear of the kicking leg below it.
-      ctx!.fillText("BALL · 0.99", qx + qw + 6 * dpr, qy + 10 * dpr);
-      ctx!.fillStyle = `rgba(${INK},0.45)`;
-      ctx!.fillText(label.toUpperCase(), 16 * dpr, h - 16 * dpr);
-      const frameText = `FRAME ${String(frame).padStart(6, "0")}`;
-      ctx!.fillText(frameText, w - 16 * dpr - ctx!.measureText(frameText).width, h - 16 * dpr);
     }
 
     let raf = 0;
@@ -435,7 +423,6 @@ export function TrackingFigure({ label, theme = "dark" }: { label: string; theme
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       elapsed += dt;
-      frame = Math.floor(elapsed * 25);
       draw(dt, elapsed);
       raf = requestAnimationFrame(tick);
     };
@@ -462,14 +449,14 @@ export function TrackingFigure({ label, theme = "dark" }: { label: string; theme
       ro.disconnect();
       io.disconnect();
     };
-  }, [label, dark, INK]);
+  }, [dark, INK]);
 
   return (
     <canvas
       ref={canvasRef}
       className={`${styles.tracking} ${dark ? "" : styles.trackingLight}`}
       role="img"
-      aria-label="Illustration: a player rendered the way a tracking system sees one, as a point-cloud body with a skeleton, mid-kick"
+      aria-label="Illustration: a player mid bicycle kick, drawn the way a tracking system sees one: a point-cloud body, a skeleton, and boxes around the player and the ball"
     />
   );
 }

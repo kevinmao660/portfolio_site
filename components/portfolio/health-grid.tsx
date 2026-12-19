@@ -77,8 +77,8 @@ export function HealthGrid() {
       const small = w / dpr < 600;
       const cols = small ? 4 : 8;
       const rows = SCHEMAS / cols;
-      const top = 56 * dpr;
-      const bottom = 44 * dpr;
+      const top = 44 * dpr;
+      const bottom = 6 * dpr;
       const side = 4 * dpr;
       const gap = (small ? 8 : 12) * dpr;
       // Blocks reshape to fill the space: pick how many dots wide each block is
@@ -97,7 +97,6 @@ export function HealthGrid() {
       const blockW = across * pitch;
       const blockH = Math.ceil(CAPACITY / across) * pitch;
       const gridW = cols * blockW + (cols - 1) * gap;
-      const gridH = rows * blockH + (rows - 1) * gap;
       const x0 = (w - gridW) / 2;
       const dot = Math.max(1, pitch * 0.58);
       const blockXY = (b: number) => [x0 + (b % cols) * (blockW + gap), top + Math.floor(b / cols) * (blockH + gap)];
@@ -192,15 +191,11 @@ export function HealthGrid() {
         c.stroke();
       }
 
-      // HUD: what is running, and the clock.
+      // HUD: before or after, and the clock.
       const font = (px: number, weight = 400) => `${weight} ${px * dpr}px "IBM Plex Mono", ui-monospace, monospace`;
       c.fillStyle = "#000";
       c.font = font(small ? 10 : 11, 600);
-      const mode = before ? "BEFORE · ONE SCRIPT, EVERY TABLE, IN ORDER" : t < T.adhoc1Hold ? "AFTER · AD HOC CHECK · 7 SCHEMAS · THREADED" : "AFTER · AD HOC CHECK · ONE RULE, ALL SCHEMAS";
-      c.fillText(mode, x0, 20 * dpr);
-      c.fillStyle = "#767676";
-      c.font = font(small ? 9.5 : 10.5);
-      c.fillText("4,000+ TABLES · 30+ SCHEMAS", x0, 38 * dpr);
+      c.fillText(before ? "BEFORE" : "AFTER", x0, 26 * dpr);
 
       const clock = before
         ? t < T.sweepEnd
@@ -212,16 +207,6 @@ export function HealthGrid() {
       const cw = c.measureText(clock).width;
       c.fillText(clock, x0 + gridW - cw, 30 * dpr);
 
-      // Caption under the grid.
-      let caption = "";
-      if (t >= T.sweepEnd && t < T.clearEnd) caption = "Every table, every time. Twenty minutes and counting.";
-      else if (t >= T.adhoc1End - 0.3 && t < T.adhoc1Hold) caption = "One schema failed. It's isolated; the rest finished.";
-      else if (t >= T.adhoc2End) caption = "Only the checks you need, in parallel. 20+ min → seconds.";
-      if (caption) {
-        c.fillStyle = "#000";
-        c.font = font(small ? 10 : 12);
-        c.fillText(caption, x0, top + gridH + 26 * dpr);
-      }
     }
 
     let raf = 0;
@@ -269,7 +254,7 @@ export function HealthGrid() {
       ref={ref}
       className={`${styles.tracking} ${styles.trackingLight} ${styles.healthCanvas}`}
       role="img"
-      aria-label="Illustration: about 4,000 tables as dots in 32 schema blocks. Before, one script checks every table in order and takes over twenty minutes. After, ad hoc checks run only what they need, threaded; one schema fails and is isolated while the rest finish, in seconds."
+      aria-label="Illustration: 4,000 tables as dots, grouped by schema. Before, one script checks every table in order and the clock passes twenty minutes. After, targeted checks run in parallel threads, one failing schema is crossed out while the rest finish, and the clock stops in seconds."
     />
   );
 }

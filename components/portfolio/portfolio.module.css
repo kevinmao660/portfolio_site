@@ -204,21 +204,6 @@
   letter-spacing: -0.015em;
 }
 
-.list li {
-  position: relative;
-  margin-bottom: 10px;
-  padding-left: 20px;
-  color: var(--mid);
-  font-size: 13.5px;
-}
-
-.list li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--soft);
-}
-
 .stats {
   display: flex;
   flex-wrap: wrap;
@@ -309,14 +294,6 @@
 .panel p {
   margin-bottom: 14px;
   color: var(--mid);
-  font-size: 13px;
-}
-
-.panel .list {
-  margin-bottom: 8px;
-}
-
-.panel .list li {
   font-size: 13px;
 }
 
@@ -742,8 +719,7 @@
     font-size: 24px;
   }
 
-  .panel p,
-  .panel .list li {
+  .panel p {
     margin-bottom: 8px;
     font-size: 12px;
     line-height: 1.6;

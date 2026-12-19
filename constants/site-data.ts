@@ -7,8 +7,8 @@ export type Stat = { value: string; label: string };
 export type PanelVisual =
   | { kind: "diagram"; name: DiagramName }
   | { kind: "figure"; value: string; caption: string }
-  /** The animated point-cloud player (tracking-figure.tsx); `label` is its corner caption. */
-  | { kind: "tracking"; label: string; theme?: "dark" | "light" }
+  /** The animated point-cloud player (tracking-figure.tsx). */
+  | { kind: "tracking"; theme?: "dark" | "light" }
   /** The animated Buckets walkthrough (buckets-demo.tsx). */
   | { kind: "bucketsDemo" }
   /** The Fidelity healthcheck story as 4,000 dots (health-grid.tsx). */
@@ -16,7 +16,7 @@ export type PanelVisual =
 
 /**
  * One panel in a sideways-scrolling rail. Fields render in this order:
- * label, title, intro, stats, body, bullets, project, tags, link.
+ * label, title, intro, stats, body, project, tags, link.
  */
 export type RailPanel = {
   label: string;
@@ -24,10 +24,9 @@ export type RailPanel = {
   intro: string;
   stats?: Stat[];
   body?: string[];
-  bullets?: string[];
   tags?: string[];
   /** The project built during an internship, shown inside that internship's panel. */
-  project?: { name: string; intro: string; stats?: Stat[]; bullets?: string[] };
+  project?: { name: string; intro: string; stats?: Stat[]; body?: string[] };
   link?: { href: string; text: string };
   visual: PanelVisual;
 };
@@ -39,12 +38,13 @@ export const projects: RailPanel[] = [
     intro:
       "Prediction markets pay you just for leaving orders resting on the book. I wanted to see if the whole loop could run itself. It could.",
     stats: [
-      { value: "181,296", label: "deploys" },
+      { value: "181,296", label: "capital deployments" },
       { value: "161", label: "days live" },
       { value: "8,775", label: "markets paid" },
     ],
     body: [
-      "One FastAPI process held every long-lived component and served them over REST and SSE. State was split by durability: Postgres for run history and the market catalog, SQLite for cache and settings. It all sat on one DigitalOcean droplet.",
+      "A scanner ranked every market by what it should pay per hour. A loop picked the best ones, put one resting bid in each, and re-decided where capital should go every time a bid filled. I built the whole thing as one FastAPI process on a single DigitalOcean droplet, and it ran without me.",
+      "Competition got a lot fiercer and rewards dropped, which is why I stopped running it. Still one of the most fun things I've built, and I learned a ton coding it up.",
     ],
     visual: { kind: "diagram", name: "polymarket" },
   },
@@ -52,9 +52,9 @@ export const projects: RailPanel[] = [
     label: "In development",
     title: "Buckets",
     intro:
-      "Say the thought, and instead of you deciding where it goes, AI files it and learns from your corrections.",
+      "A problem I run into constantly: to-dos and random thoughts end up scattered across notes apps, docs and my head. I want them all in one place, already organized.",
     body: [
-      "Next.js with server actions over a SQLite store. A single model call splits one breath into separate items. Nothing is written until you press Create.",
+      "So you just say the thought. One model call splits it into separate items and files each one. When it gets one wrong, you move it, and your last few corrections ride along on every sort after that. Nothing is saved until you press Create.",
     ],
     tags: ["TypeScript", "Next.js", "React", "Server Actions", "SQLite", "Anthropic API"],
     visual: { kind: "bucketsDemo" },
@@ -73,41 +73,39 @@ export const internships: RailPanel[] = [
     label: "May – Aug 2026 · New York",
     title: "Genius Sports (Second Spectrum)",
     intro: "Software Engineer Intern, Dragon AI & CV Infrastructure.",
-    bullets: [
-      "Built competition management across REST, GraphQL, operator UI and permissions.",
-      "Ran AI coding agents in parallel across git worktrees.",
+    body: [
+      "I think sports and AI has a ton of potential, and it's pretty clearly going to be big. The business has way more parts than I expected, from ads to automating the data side.",
+      "Dragon tracks live NBA, Premier League and Champions League games. My job was keeping it running, and it got me way more into AI infra, down to token usage.",
     ],
     project: {
       name: "Kazaam",
-      intro:
-        "The operations and game-lifecycle layer for Dragon, a 25 Hz multi-camera computer vision system. I rebuilt it as sole architect.",
+      intro: "Dragon's operations layer, which I rebuilt as sole architect.",
       stats: [
         { value: "85+", label: "competitions" },
         { value: "3.1M", label: "position samples per game" },
       ],
-      bullets: [
-        "Postgres-backed Graphile Worker replaced in-memory daemons: leases and watchdog recovery prevent duplicate or lost runs.",
-        "Releasing leases on shutdown cuts redeploy downtime to near zero.",
-        "Closed a silent alert gap in a Temporal pre-run workflow by wiring alerting into Kazaam.",
+      body: [
+        "Runs used to live in memory, so a crash could lose one or start it twice. I moved them onto a Postgres-backed queue: nothing lost or doubled, and redeploys barely cause downtime.",
       ],
     },
-    visual: { kind: "tracking", label: "Skeletal tracking · illustration", theme: "light" },
+    visual: { kind: "tracking", theme: "light" },
   },
   {
     label: "Jun – Aug 2025 · Durham",
     title: "Fidelity Investments",
     intro: "Software Engineer Intern, Asset Management Database Automation.",
+    body: [
+      "My first time in a professional setting. Doing SWE in a bank turned out to be way more about databases than I expected: keeping data always available, safe and stable, and making sure migrations stay chill instead of knocking something over.",
+    ],
     project: {
       name: "Database Health Platform",
-      intro:
-        "Health monitoring adopted by all database administrators across Fidelity Asset Management.",
+      intro: "Every database administrator in Fidelity Asset Management uses it.",
       stats: [
         { value: "20+ min → sec", label: "healthcheck runtime" },
         { value: "4,000+", label: "tables, 30+ schemas" },
       ],
-      bullets: [
-        "Parallelized SQL with a threaded model that isolates schema failures.",
-        "Deployed to Kubernetes through Jenkins, with configurable health rules.",
+      body: [
+        "Health checks used to be huge Python scripts that ran over everything. I replaced them with targeted checks running in parallel threads, so one bad schema can't stall the rest. They ship to Kubernetes through Jenkins with configurable health rules.",
       ],
     },
     visual: { kind: "healthGrid" },
