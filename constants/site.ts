@@ -5,11 +5,41 @@ export const site = {
   navMark: "K.MAO",
   /** The hero name, one entry per line */
   heroTitleLines: ["Kevin", "Mao"],
-  /** Hero paragraph under the name */
-  bio: "I'm Kevin, a CS student at Duke concentrating in AI and ML. So far I've worked on technology in very different places, from finance to live sports, and I've come to appreciate how differently it scales in each. What I like most is owning a system end to end and thinking about how it breaks. Next I want to bring that to agents, where making them reliable is a really interesting engineering problem.",
+  /** The two hero columns under the name, left then right. An object in a line becomes a link. */
+  heroColumns: [
+    {
+      paragraphs: [
+        [
+          "I'm a CS student at ",
+          { text: "Duke", href: "https://duke.edu/" },
+          ", concentrating in AI & ML.",
+        ],
+        [
+          "I've done software engineering at ",
+          { text: "Genius Sports", href: "https://www.geniussports.com/" },
+          " and ",
+          { text: "Fidelity", href: "https://www.fidelity.com/" },
+          ", and I'm heading to ",
+          { text: "Abridge", href: "https://www.abridge.com/" },
+          " next.",
+        ],
+      ],
+    },
+    {
+      paragraphs: [
+        [
+          "I like learning how tech works in different worlds, from finance to sports to, next, healthcare.",
+        ],
+        [
+          "I like owning a system end to end and figuring out how it breaks, especially at scale. I'm interested in working on agents next.",
+        ],
+      ],
+    },
+  ],
+  heroOutro: "Scroll to see what I've explored so far.",
   /** Search results and link unfurls. */
   metaDescription:
-    "Kevin Mao, CS student at Duke. Internships, projects, and the things I've been building.",
+    "CS student at Duke. Internships, projects, and the things I've been building.",
   email: "kvn.mao23@gmail.com",
   github: "https://github.com/kevinmao660",
   linkedin: "https://www.linkedin.com/in/kevin-mao-56bbb320b/",

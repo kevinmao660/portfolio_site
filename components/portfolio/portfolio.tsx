@@ -49,7 +49,7 @@ function Panel({ panel }: { panel: RailPanel }) {
       <div className={styles.txt}>
         <span className={styles.label}>{panel.label}</span>
         <h3 className={styles.h3}>{panel.title}</h3>
-        <p>{panel.intro}</p>
+        {panel.intro ? <p>{panel.intro}</p> : null}
         {panel.stats ? <Stats stats={panel.stats} /> : null}
         {panel.body?.map((p) => <p key={p}>{p}</p>)}
         {project ? (
@@ -124,7 +124,27 @@ export function Portfolio() {
       <main>
         <div className={styles.wrap}>
           <header className={styles.hero}>
-            <TypedIntro titleLines={[...site.heroTitleLines]} intro={site.bio} />
+            <TypedIntro titleLines={[...site.heroTitleLines]} />
+            <div className={styles.columns}>
+              {site.heroColumns.map((column, c) => (
+                <div key={c}>
+                  {column.paragraphs.map((parts, i) => (
+                    <p key={i}>
+                      {parts.map((part) =>
+                        typeof part === "string" ? (
+                          part
+                        ) : (
+                          <a key={part.href} href={part.href} {...external}>
+                            {part.text}
+                          </a>
+                        ),
+                      )}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <p className={styles.outro}>{site.heroOutro}</p>
             <ContactLinks emailText="Email" />
           </header>
         </div>

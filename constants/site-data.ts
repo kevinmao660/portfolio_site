@@ -21,7 +21,7 @@ export type PanelVisual =
 export type RailPanel = {
   label: string;
   title: string;
-  intro: string;
+  intro?: string;
   stats?: Stat[];
   body?: string[];
   tags?: string[];
@@ -65,27 +65,28 @@ export const internships: RailPanel[] = [
   {
     label: "Jan – Mar 2027 · San Francisco",
     title: "Abridge",
-    intro: "Member of Technical Staff Intern (incoming).",
+    intro:
+      "I'm joining as a Member of Technical Staff Intern. Healthcare is a new world for me, and I want to learn how tech actually works inside it.",
     link: { href: "https://www.abridge.com/", text: "abridge.com" },
     visual: { kind: "figure", value: "Next.", caption: "San Francisco · January 2027" },
   },
   {
     label: "May – Aug 2026 · New York",
     title: "Genius Sports (Second Spectrum)",
-    intro: "Software Engineer Intern, Dragon AI & CV Infrastructure.",
     body: [
-      "I think sports and AI has a ton of potential, and it's pretty clearly going to be big. The business has way more parts than I expected, from ads to automating the data side.",
-      "Dragon tracks live NBA, Premier League and Champions League games. My job was keeping it running, and it got me way more into AI infra, down to token usage.",
+      "Anytime you watch an NFL, NBA or Premier League game, there's a good chance this company is somewhere behind the data. Sports and AI has a ton of potential, and the business goes from ads to data to prediction markets.",
     ],
+    link: { href: "https://www.geniussports.com/", text: "geniussports.com" },
     project: {
       name: "Kazaam",
-      intro: "Dragon's operations layer, which I rebuilt as sole architect.",
+      intro:
+        "Dragon is an AI camera system that tracks games live. I rebuilt Kazaam, the platform that runs it, end to end as its sole architect.",
       stats: [
         { value: "85+", label: "competitions" },
         { value: "3.1M", label: "position samples per game" },
       ],
       body: [
-        "Runs used to live in memory, so a crash could lose one or start it twice. I moved them onto a Postgres-backed queue: nothing lost or doubled, and redeploys barely cause downtime.",
+        "It picks the games, checks the setup, watches them live and confirms the reports went out. I rebuilt the job system on Postgres so no live game goes unwatched, then added the APIs, GraphQL layer, auth and onboarding around it.",
       ],
     },
     visual: { kind: "tracking", theme: "light" },
@@ -93,19 +94,20 @@ export const internships: RailPanel[] = [
   {
     label: "Jun – Aug 2025 · Durham",
     title: "Fidelity Investments",
-    intro: "Software Engineer Intern, Asset Management Database Automation.",
     body: [
-      "My first time in a professional setting. Doing SWE in a bank turned out to be way more about databases than I expected: keeping data always available, safe and stable, and making sure migrations stay chill instead of knocking something over.",
+      "Fidelity looks after a huge amount of people's money, so its data has to stay available and safe. Doing SWE in finance turned out to be way more about databases than I expected, like making sure a migration doesn't break anything.",
     ],
+    link: { href: "https://www.fidelity.com/", text: "fidelity.com" },
     project: {
       name: "Database Health Platform",
-      intro: "Every database administrator in Fidelity Asset Management uses it.",
+      intro:
+        "A web app where database admins run any check on demand and analysts see which databases are healthy before they query. Every DBA in Fidelity Asset Management uses it.",
       stats: [
         { value: "20+ min → sec", label: "healthcheck runtime" },
         { value: "4,000+", label: "tables, 30+ schemas" },
       ],
       body: [
-        "Health checks used to be huge Python scripts that ran over everything. I replaced them with targeted checks running in parallel threads, so one bad schema can't stall the rest. They ship to Kubernetes through Jenkins with configurable health rules.",
+        "Checks used to be one 20+ minute script that ran everything or nothing. I replaced it with a threaded SQL engine over Oracle, Snowflake and AWS, so one bad schema can't block the rest. It ships to Kubernetes through Jenkins.",
       ],
     },
     visual: { kind: "healthGrid" },
