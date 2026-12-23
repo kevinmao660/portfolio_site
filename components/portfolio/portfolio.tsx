@@ -166,7 +166,6 @@ export function Portfolio() {
 
       <footer className={styles.footer} id="contact">
         <div className={styles.wrap}>
-          <h2 className={styles.h2}>Say hello.</h2>
           <ContactLinks emailText={site.email} />
 
           <div className={styles.now}>
