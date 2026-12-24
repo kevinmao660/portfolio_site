@@ -107,7 +107,7 @@ export function Portfolio() {
     <div className={styles.page}>
       {/* Without JS the intro would never type out, so show it as-is. */}
       <noscript>
-        <style>{`.${styles.ghost}{visibility:visible!important}`}</style>
+        <style>{`.${styles.ghost}{visibility:visible!important}.${styles.untyped}{color:inherit!important}`}</style>
       </noscript>
 
       <nav className={styles.nav} aria-label="Sections">
@@ -124,27 +124,11 @@ export function Portfolio() {
       <main>
         <div className={styles.wrap}>
           <header className={styles.hero}>
-            <TypedIntro titleLines={[...site.heroTitleLines]} />
-            <div className={styles.columns}>
-              {site.heroColumns.map((column, c) => (
-                <div key={c}>
-                  {column.paragraphs.map((parts, i) => (
-                    <p key={i}>
-                      {parts.map((part) =>
-                        typeof part === "string" ? (
-                          part
-                        ) : (
-                          <a key={part.href} href={part.href} {...external}>
-                            {part.text}
-                          </a>
-                        ),
-                      )}
-                    </p>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <p className={styles.outro}>{site.heroOutro}</p>
+            <TypedIntro
+              titleLines={[...site.heroTitleLines]}
+              columns={site.heroColumns}
+              outro={site.heroOutro}
+            />
             <ContactLinks emailText="Email" />
           </header>
         </div>

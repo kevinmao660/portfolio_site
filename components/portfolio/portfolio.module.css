@@ -103,7 +103,12 @@
   margin-top: 16px;
 }
 
+/* Underline only what's been typed, not the whole link. */
 .columns a {
+  text-decoration: none;
+}
+
+.columns a .done {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -170,6 +175,21 @@
   50% {
     opacity: 0;
   }
+}
+
+.untyped {
+  color: transparent;
+}
+
+/* Takes no width, so the line doesn't shift as the cursor moves along it. */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-right: -2px;
+  vertical-align: -0.15em;
+  background: var(--ink);
+  animation: blink 1s steps(1) infinite;
 }
 
 /* ---------- shared bits ---------- */

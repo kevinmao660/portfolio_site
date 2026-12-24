@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./portfolio.module.css";
+import { TypedHeading } from "./typing";
 
 const NAV_HEIGHT = 56;
 /** Must match the media query that pins `.pin` in portfolio.module.css. */
@@ -137,7 +138,7 @@ export function Rail({ id, title, children }: Props) {
     <section ref={sectionRef} className={styles.rail} id={id} aria-label={title}>
       <div ref={pinRef} className={styles.pin}>
         <div className={styles.head}>
-          <h2 className={styles.h2}>{title}</h2>
+          <TypedHeading text={title} className={styles.h2} />
           <span ref={countRef} className={`${styles.count} ${styles.label}`} aria-hidden="true" />
         </div>
         <div className={styles.progress} aria-hidden="true">
