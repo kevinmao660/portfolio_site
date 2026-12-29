@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kevin Mao · Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css">
+<style>
+:root{color-scheme:light;--ink:#000;--mid:#595959;--soft:#767676;--line:#e2e2e2;--wash:#f5f5f5;--bg:#fff;
+--sans:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--mono);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);z-index:2}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+nav b{letter-spacing:.14em}
+nav a{text-decoration:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-left:20px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+header{padding:96px 0 72px}
+h1{font:900 clamp(64px,13vw,148px)/.92 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
+.type{position:relative}
+.type .ghost{visibility:hidden}
+.type .live{position:absolute;inset:0}
+.cursor{display:inline-block;width:.55ch;height:.9em;background:var(--ink);vertical-align:-.08em;margin-left:.08em;animation:blink 1s steps(1) infinite}
+h1 .cursor{width:.12em;height:.78em;vertical-align:baseline}
+@keyframes blink{50%{opacity:0}}
+.intro{max-width:66ch;margin-top:32px;color:var(--mid)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{display:inline-block;border:1px solid var(--ink);padding:8px 16px;text-decoration:none;font:600 12px var(--mono);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.now{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.now div{padding:18px 20px;border-left:1px solid var(--line)}
+.now div:first-child{border-left:0;padding-left:0}
+.now small,.label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+section{padding:88px 0 0}
+h2{font:900 40px/1 var(--sans);letter-spacing:-.03em;border-bottom:2px solid var(--ink);padding-bottom:14px}
+h3{font:700 22px/1.3 var(--sans);letter-spacing:-.015em}
+ul{list-style:none}
+li{padding-left:20px;position:relative;margin-bottom:10px;color:var(--mid);font-size:13.5px}
+li::before{content:"—";position:absolute;left:0;color:var(--soft)}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.block{display:flex;flex-direction:column;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);cursor:pointer;transition:transform .2s,border-color .2s}
+.block:hover{transform:translateY(-4px);border-color:var(--ink)}
+.wide{grid-column:1/-1}
+.vis{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:280px;background:var(--wash);padding:28px;text-align:center}
+.wide .vis{min-height:380px}
+.vis.dark{background:#000;color:#fff}
+.vis strong{font:900 clamp(40px,6vw,64px)/1 var(--sans);letter-spacing:-.04em}
+.wide .vis strong{font-size:clamp(52px,12vw,140px)}
+.vis>span,.vis em{font-size:12px;font-style:normal;opacity:.7}
+.art{padding:0 0 18px}.art svg{flex:1;width:100%;min-height:0;height:100%}
+.flow{display:flex;flex-direction:column;align-items:center}
+.wide .flow{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.flow i{font-style:normal;font-size:13px;border:1px solid currentColor;padding:6px 16px;min-width:150px}
+.flow i+i{margin-top:22px;position:relative}
+.flow i+i::before{content:"↓";position:absolute;top:-24px;left:50%;translate:-50%}
+.wide .flow i+i{margin:0 0 0 36px}
+.wide .flow i+i::before{content:"→";top:6px;left:-24px}
+.cap{display:block;padding:20px 22px 24px}
+.cap>span{display:block}
+.name{font:700 22px/1.3 var(--sans);margin:4px 0}
+.cap .sub{font-size:13px;color:var(--mid)}
+dialog{margin:auto;width:min(720px,calc(100% - 32px));max-height:85vh;padding:32px;border:2px solid var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog form{float:right}dialog h3{font-size:30px;margin:6px 0}
+dialog .sub{color:var(--mid);font-size:13px;margin-bottom:22px}
+@media(max-width:720px){.wide .flow{flex-direction:column}.wide .flow i+i{margin:22px 0 0}.wide .flow i+i::before{content:"↓";top:-24px;left:50%}}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin:0 0 22px}
+.stats strong{display:block;font:900 34px/1.1 var(--sans);letter-spacing:-.03em}
+.stats span{font-size:12px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tags i{font-style:normal;font-size:11px;border:1px solid var(--line);background:var(--wash);padding:2px 9px}
+.body .btn{margin-top:20px}
+.lab{background:var(--wash);border:1px solid var(--line);padding:28px;margin-top:32px;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center}
+.lab p{font-size:13px;color:var(--mid);margin:8px 0 18px}
+.lab svg{width:100%;max-width:340px;justify-self:center;display:block}
+.node{cursor:pointer}
+.node circle{fill:#fff;stroke:#000;stroke-width:2;transition:fill .2s}
+.node text{font:600 13px var(--mono);text-anchor:middle;pointer-events:none}
+.node.leader circle{fill:#000}.node.leader text{fill:#fff}
+.node.cand circle{stroke-dasharray:4 4}
+.node.down circle{fill:#e2e2e2;stroke:#999}.node.down text{fill:#767676}
+#log{font-size:12px;min-height:4.2em;margin-top:14px}
+.skills{display:grid;grid-template-columns:170px 1fr;gap:14px 20px;padding-top:26px;font-size:13.5px}
+footer{margin-top:104px;border-top:1px solid var(--line);padding:56px 0}
+footer h2{border:0;font-size:clamp(32px,6vw,56px)}
+@media(max-width:720px){
+header{padding:56px 0 48px}
+nav b{display:none}nav a{margin:0}nav .wrap>div{display:flex;width:100%;justify-content:space-between}
+.now,.lab{grid-template-columns:1fr}
+.now div{border-left:0;border-top:1px solid var(--line);padding-left:0}.now div:first-child{border-top:0}
+.grid{grid-template-columns:1fr}.vis{min-height:220px}
+.skills{grid-template-columns:1fr;gap:2px}.skills dd{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+
+/* rails */
+.wrap{max-width:1040px}
+header{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:center;padding:48px 0}
+section.rail{padding:0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px 40px 0}
+.head h2{border:0;padding:0;font-size:32px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:40px 24px;border-bottom:1px solid var(--line)}
+.panel h3{font-size:30px;margin:6px 0 12px}
+.panel p{color:var(--mid);font-size:13px;margin-bottom:14px}
+.panel ul{margin-bottom:8px}.panel li{font-size:13px}
+.panel .btn{margin-top:4px}
+.panel .stats{gap:24px;margin:4px 0 16px}.panel .stats strong{font-size:28px}
+.viz{min-width:0;display:flex;align-items:center;justify-content:center;background:var(--wash);padding:20px;border:1px solid var(--line)}
+.dg{width:100%;height:auto;max-height:100%}
+.dg .t{font:600 13px var(--mono);text-anchor:middle}
+.dg .s{font:400 10px var(--mono);text-anchor:middle;fill:#555}
+.dg .l{font:400 10px var(--mono);fill:#222}
+.viz .lab{margin:0;border:0;padding:0;grid-template-columns:1fr;width:100%;text-align:center}
+.viz .lab svg{max-width:320px}
+.next{text-align:center;background:#000;color:#fff;align-self:stretch;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:240px}
+.next strong{font:900 clamp(64px,10vw,140px)/1 var(--sans);letter-spacing:-.04em}
+@media(min-width:900px) and (min-height:620px){
+.pin{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden;display:flex;flex-direction:column}
+.track{flex:1;min-height:0;display:flex;will-change:transform}
+.panel{flex:0 0 100%;height:100%;min-height:0;grid-template-columns:minmax(280px,360px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:32px;padding:20px 40px 32px;border:0}
+.txt{overflow:auto;min-height:0;align-self:center;max-height:100%}
+.viz{min-height:0;height:100%;overflow:hidden}
+.dg{height:100%}
+}
+#skills{padding-top:56px}footer{margin-top:0;border:0}footer .now{margin-top:56px}
+.viz .lab{display:flex;flex-direction:column;justify-content:center;height:100%;gap:0;min-height:0}
+.viz .lab>div{flex:none}.viz .lab h3{font-size:20px}.viz .lab p{margin:4px 0 8px}.viz #log{margin-top:6px;min-height:1.7em}
+.viz .lab svg{flex:1 1 200px;min-height:120px;width:100%;margin:0 auto}
+@media(max-width:899px){.viz{overflow-x:auto;justify-content:flex-start;padding:12px}.dg{min-width:540px}.head{padding:28px 24px 0}.head .count{display:none}}
+
+.drawable.pre>:not(defs){opacity:0}
+.drawable.on>:not(defs){opacity:1;transition:opacity .35s ease,stroke-dashoffset .6s ease;transition-delay:var(--d)}
+.drawable.pre>path{stroke-dasharray:1;stroke-dashoffset:1}
+.drawable.on>path{stroke-dasharray:1;stroke-dashoffset:0}
+.viz,.btn{position:relative}
+.viz::before,.viz::after,.btn::before,.btn::after{content:"";position:absolute;width:14px;height:14px;border:solid var(--ink);opacity:0;transition:opacity .2s,inset .2s;pointer-events:none}
+.viz::before{top:6px;left:6px;border-width:2px 0 0 2px}.viz::after{bottom:6px;right:6px;border-width:0 2px 2px 0}
+.viz:hover::before{opacity:1;top:-5px;left:-5px}.viz:hover::after{opacity:1;bottom:-5px;right:-5px}
+.btn::before,.btn::after{width:7px;height:7px}
+.btn::before{top:0;left:0;border-width:2px 0 0 2px}.btn::after{bottom:0;right:0;border-width:0 2px 2px 0}
+.btn:hover::before,.btn:focus-visible::before{opacity:1;top:-5px;left:-5px}.btn:hover::after,.btn:focus-visible::after{opacity:1;bottom:-5px;right:-5px}
+nav a{display:inline-block}
+.status{margin-top:40px;font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><b>K.MAO</b><div><a href="#projects">Projects</a><a href="#experience">Internships</a><a href="#contact">Contact</a></div></div></nav>
+<main>
+<div class="wrap">
+<header>
+<h1 class="type" data-type aria-label="Kevin Mao">Kevin<br>Mao</h1>
+<p class="intro type" data-type>I'm Kevin, a CS student at Duke concentrating in AI and ML. So far I've been exploring technology across very different domains, from finance to live sports, and I've come to really appreciate how it scales differently in each of them. What I like most is owning a system end to end and thinking about how it breaks, and next I want to bring that to agents, where making them reliable is a really interesting engineering problem.</p>
+<div class="links">
+<a class="btn" href="mailto:kvn.mao23@gmail.com">Email</a>
+<a class="btn" href="https://github.com/kevinmao660" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/kevin-mao-56bbb320b/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</header>
+</div>
+<section class="rail" id="projects" aria-label="Projects"><div class="pin"><div class="head"><h2>Projects</h2><span class="count label" aria-hidden="true"></span></div><div class="track"><article class="panel"><div class="txt"><span class="label">Running live</span><h3>Polymarket Incentives Bot</h3><p>Prediction markets pay you just for leaving orders resting on the book. I wanted to see if the whole loop could run itself. It can.</p><div class="stats"><div><strong>181,333</strong><span>deploys</span></div><div><strong>114</strong><span>days live</span></div><div><strong>11,484</strong><span>markets</span></div></div><p>One FastAPI process holds every long-lived component and serves them over REST and SSE. State is split by durability: Postgres for run history and the market catalog, SQLite for cache and settings. It all sits on one DigitalOcean droplet.</p><a class="btn" href="https://github.com/kevinmao660/polymarket_incentives_bot" target="_blank" rel="noopener">View code</a></div><figure class="viz"><svg class="dg" viewBox="0 0 780 645" role="img" aria-label="Architecture: a React dashboard talks to a single FastAPI process holding a WebSocket proxy, scanner, clear bot, auto-deploy loop and reward bots, backed by Postgres and SQLite, connected to Polymarket US"><rect x="218" y="10" width="324" height="52" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="380.0" y="32.0">React Dashboard</text><text class="s" x="380.0" y="51.0">Scanner · Deployers · Arbiter · Earnings · Blacklist</text><rect x="45" y="101" width="716" height="286" fill="none" stroke="#999" stroke-dasharray="4 4"/><text class="l" x="747" y="118" text-anchor="end">FASTAPI BACKEND — SINGLE PROCESS</text><rect x="68" y="135" width="158" height="76" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="147.0" y="169.0">WS Proxy</text><text class="s" x="147.0" y="188.0">browser-only book relay</text><rect x="260" y="135" width="181" height="76" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="350.5" y="169.0">Scanner</text><text class="s" x="350.5" y="188.0">ranks by est $/hr</text><rect x="470" y="135" width="175" height="76" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="557.5" y="169.0">Clear Bot</text><text class="s" x="557.5" y="188.0">account-wide · rests SELLs</text><rect x="68" y="266" width="264" height="92" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="200.0" y="308.0">Auto-Deploy Loop</text><text class="s" x="200.0" y="327.0">nominate → arbitrate → execute</text><rect x="467" y="266" width="196" height="92" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="565.0" y="308.0">Reward Bots ×N</text><text class="s" x="565.0" y="327.0">1 resting bid / market</text><rect x="83" y="447" width="196" height="61" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="181.0" y="473.5">Postgres</text><text class="s" x="181.0" y="492.5">history + market catalog</text><rect x="301" y="447" width="196" height="61" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="399.0" y="473.5">SQLite</text><text class="s" x="399.0" y="492.5">cache · blacklist · settings</text><rect x="166" y="575" width="587" height="57" fill="#fff" stroke="#000" stroke-width="1.3" stroke-dasharray="5 4"/><text class="t" x="459.5" y="599.5">Polymarket US (external)</text><text class="s" x="459.5" y="618.5">REST + WS</text><path d="M113 135V78H241V62" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="120" y="72" text-anchor="start">live book ticks (WS)</text><path d="M324 62V101" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="316" y="94" text-anchor="end">REST: scan · deploy · configure</text><path d="M422 101V62" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="429" y="94" text-anchor="start">SSE: bot + deployer streams</text><path d="M271 211V266" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="263" y="242" text-anchor="end">ranked markets</text><path d="M332 283H467" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="399" y="299" text-anchor="middle">deploy / stop</text><path d="M467 340H332" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="399" y="329" text-anchor="middle">fill → re-arbitrate</text><path d="M105 358V447" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="113" y="407" text-anchor="start">run + reward history</text><path d="M226 447V358" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="218" y="429" text-anchor="end">calibration factors</text><path d="M309 358V447" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="301" y="407" text-anchor="end">scan cache</text><path d="M324 447V358" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="332" y="429" text-anchor="start">blacklist filter</text><path d="M595 387V575" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="587" y="520" text-anchor="end">REST: books · orders ·</text><text class="l" x="587" y="534" text-anchor="end">cancels · sells</text><path d="M648 575V358" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="655" y="520" text-anchor="start">WS: live book +</text><text class="l" x="655" y="534" text-anchor="start">private orders</text><path d="M738 575V173H645" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="730" y="407" text-anchor="end">open positions</text><path d="M166 604H23V173H68" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="30" y="520" text-anchor="start">WS: market</text><text class="l" x="30" y="534" text-anchor="start">data → proxy</text></svg></figure></article><article class="panel"><div class="txt"><span class="label">In development</span><h3>Buckets</h3><p>Say the thought, and instead of you deciding where it goes, AI files it and learns from your corrections.</p><p>Next.js with server actions over a SQLite store. A single model call splits one breath into separate items. Nothing is written until you press Create.</p><div class="tags"><i>TypeScript</i><i>Next.js</i><i>React</i><i>Server Actions</i><i>SQLite</i><i>Anthropic API</i></div></div><figure class="viz"><svg class="dg" viewBox="0 0 730 560" role="img" aria-label="How Buckets works: you say it, it splits and files each thought, you fix mistakes and it learns; it also surfaces what is due and proposes bucket changes"><rect x="20" y="10" width="300" height="64" fill="#000" stroke="#000" stroke-width="1.3"/><text class="t" x="170.0" y="38.0" fill="#fff">You say it</text><text class="s" x="170.0" y="57.0" style="fill:#ccc">one breath, often more than one thought</text><path d="M170 74V122" fill="none" stroke="#000" marker-end="url(#ah)"/><rect x="20" y="122" width="300" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="170.0" y="150.0">It splits</text><text class="s" x="170.0" y="169.0">only your own words survive the cut</text><path d="M170 186V234" fill="none" stroke="#000" marker-end="url(#ah)"/><rect x="20" y="234" width="300" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="170.0" y="262.0">It files each one</text><text class="s" x="170.0" y="281.0">a bucket · a type · a deadline if you gave one</text><path d="M170 298V346" fill="none" stroke="#000" marker-end="url(#ah)"/><rect x="20" y="346" width="300" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="170.0" y="374.0">You fix what's wrong</text><text class="s" x="170.0" y="393.0">click anything · move it · nothing is final</text><path d="M170 410V458" fill="none" stroke="#000" marker-end="url(#ah)"/><rect x="20" y="458" width="300" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="170.0" y="486.0">It learns the move</text><text class="s" x="170.0" y="505.0">your last 8 corrections ride along</text><text class="l" x="178" y="98" text-anchor="start">one call</text><text class="l" x="178" y="210" text-anchor="start">usually one, sometimes three</text><text class="l" x="178" y="322" text-anchor="start">when it lands somewhere wrong</text><text class="l" x="178" y="434" text-anchor="start">the move is written down</text><path d="M20 490H8V266H20" fill="none" stroke="#000" marker-end="url(#ah)"/><rect x="420" y="122" width="300" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="570.0" y="150.0">It tells you what matters</text><text class="s" x="570.0" y="169.0">due · overdue first · what you'd forget</text><rect x="420" y="234" width="300" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="570.0" y="262.0">It re-reads your buckets</text><text class="s" x="570.0" y="281.0">does one want splitting or regrouping?</text><rect x="420" y="346" width="300" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="570.0" y="374.0">It proposes a change</text><text class="s" x="570.0" y="393.0">divisions already there, in your words</text><rect x="420" y="458" width="300" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="570.0" y="486.0">Create, or Not now</text><text class="s" x="570.0" y="505.0">nothing exists until you press Create</text><path d="M320 266H370V154H420" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M370 266H420" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M570 298V346" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M570 410V458" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="578" y="326" text-anchor="start">when there's a pattern</text><text class="l" x="578" y="438" text-anchor="start">one card at a time</text><text class="l" x="570" y="546" text-anchor="middle">a no never comes back</text><text class="l" x="170" y="546" text-anchor="middle">next sort follows you</text></svg></figure></article><article class="panel"><div class="txt"><span class="label">Genius Sports · 2026</span><h3>Kazaam</h3><p>The operations and game-lifecycle layer for Dragon, a 25 Hz multi-camera computer vision system. I rebuilt it as sole architect.</p><div class="stats"><div><strong>85+</strong><span>competitions</span></div><div><strong>3.1M</strong><span>position samples per game</span></div></div><ul><li>Postgres-backed Graphile Worker replaced in-memory daemons: leases and watchdog recovery prevent duplicate or lost runs.</li><li>Releasing leases on shutdown cuts redeploy downtime to near zero.</li><li>Closed a silent alert gap in a Temporal pre-run workflow by wiring alerting into Kazaam.</li></ul></div><figure class="viz"><svg class="dg" viewBox="0 0 620 430" role="img" aria-label="Kazaam stack around the Dragon pipeline"><rect x="20" y="20" width="160" height="60" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="100.0" y="46.0">Control Center</text><text class="s" x="100.0" y="65.0">operator UI</text><rect x="230" y="20" width="160" height="60" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="310.0" y="46.0">Data Graph</text><text class="s" x="310.0" y="65.0">GraphQL module</text><rect x="440" y="20" width="160" height="60" fill="#000" stroke="#000" stroke-width="1.3"/><text class="t" x="520.0" y="46.0" fill="#fff">Kazaam</text><text class="s" x="520.0" y="65.0" style="fill:#ccc">REST API</text><rect x="20" y="120" width="580" height="44" fill="#fff" stroke="#000" stroke-width="1.3" stroke-dasharray="5 4"/><text class="t" x="310.0" y="146.0">Auth0 M2M permissions</text><rect x="440" y="230" width="160" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="520.0" y="258.0">Graphile Worker</text><text class="s" x="520.0" y="277.0">leases · watchdog</text><rect x="440" y="350" width="160" height="60" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="520.0" y="384.0">Postgres</text><rect x="20" y="230" width="250" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="145.0" y="258.0">Dragon CV pipeline</text><text class="s" x="145.0" y="277.0">25 Hz multi-camera</text><rect x="20" y="350" width="250" height="60" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="145.0" y="376.0">Health checks + alerts</text><text class="s" x="145.0" y="395.0">85+ competitions</text><path d="M180 50H230" fill="none" stroke="#000" marker-end="url(#ah)" marker-start="url(#ah)"/><path d="M390 50H440" fill="none" stroke="#000" marker-end="url(#ah)" marker-start="url(#ah)"/><path d="M520 80V230" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M520 294V350" fill="none" stroke="#000" marker-end="url(#ah)" marker-start="url(#ah)"/><path d="M440 262H270" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M145 294V350" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="355" y="255" text-anchor="middle">coordinates</text></svg></figure></article><article class="panel"><div class="txt"><span class="label">Fidelity Investments · 2025</span><h3>Database Health Platform</h3><p>Health monitoring adopted by all database administrators across Fidelity Asset Management.</p><div class="stats"><div><strong>20+ min → sec</strong><span>healthcheck runtime</span></div><div><strong>4,000+</strong><span>tables, 30+ schemas</span></div></div><ul><li>Parallelized SQL with a threaded model that isolates schema failures.</li><li>Deployed to Kubernetes through Jenkins, with configurable health rules.</li></ul></div><figure class="viz"><svg class="dg" viewBox="0 0 520 400" role="img" aria-label="Parallel database healthchecks"><rect x="160" y="10" width="200" height="60" fill="#000" stroke="#000" stroke-width="1.3"/><text class="t" x="260.0" y="36.0" fill="#fff">Health rules</text><text class="s" x="260.0" y="55.0" style="fill:#ccc">configurable</text><rect x="160" y="120" width="200" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="260.0" y="148.0">Threaded runner</text><text class="s" x="260.0" y="167.0">failures isolated</text><rect x="20" y="260" width="140" height="60" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="90.0" y="294.0">Schema 1</text><rect x="190" y="260" width="140" height="60" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="260.0" y="294.0">Schema 2</text><rect x="360" y="260" width="140" height="60" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="430.0" y="294.0">Schema 30+</text><path d="M260 70V120" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M200 184L90 260" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M260 184V260" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M320 184L430 260" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="260" y="360" text-anchor="middle">4,000+ tables · Jenkins → Kubernetes</text></svg></figure></article></div></div></section>
+<section class="rail" id="experience" aria-label="Internships"><div class="pin"><div class="head"><h2>Internships</h2><span class="count label" aria-hidden="true"></span></div><div class="track"><article class="panel"><div class="txt"><span class="label">Jan – Apr 2027 · San Francisco</span><h3>Abridge</h3><p>Member of Technical Staff Intern (incoming).</p><a class="btn" href="https://www.abridge.com/" target="_blank" rel="noopener">abridge.com</a></div><figure class="viz"><div class="next"><strong>Next.</strong><span>San Francisco · January 2027</span></div></figure></article><article class="panel"><div class="txt"><span class="label">May – Aug 2026 · New York</span><h3>Genius Sports (Second Spectrum)</h3><p>Software Engineer Intern, Dragon AI &amp; CV Infrastructure.</p><ul><li>Built competition management across REST, GraphQL, operator UI and permissions.</li><li>Ran AI coding agents in parallel across git worktrees.</li></ul></div><figure class="viz"><div class="next"><strong>85+</strong><span>competitions, including NBA, EPL and UCL</span></div></figure></article><article class="panel"><div class="txt"><span class="label">Jun – Aug 2025 · Durham</span><h3>Fidelity Investments</h3><p>Software Engineer Intern, Asset Management Database Automation.</p><ul><li>Built the health monitoring platform the DBA team adopted.</li></ul></div><figure class="viz"><div class="next"><strong>20 min → s</strong><span>healthcheck runtime</span></div></figure></article><article class="panel"><div class="txt"><span class="label">Aug 2024 – Jan 2025 · Durham</span><h3>Students Who Sit</h3><p>Software Engineer Intern.</p><ul><li>Built a Stripe Connect integration that automates sitter payouts.</li><li>Automated credential renewal emails.</li></ul></div><figure class="viz"><svg class="dg" viewBox="0 0 520 300" role="img" aria-label="Payouts and credential reminders"><rect x="20" y="40" width="170" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="105.0" y="76.0">Platform</text><rect x="330" y="40" width="170" height="64" fill="#000" stroke="#000" stroke-width="1.3"/><text class="t" x="415.0" y="76.0" fill="#fff">Stripe Connect</text><rect x="330" y="200" width="170" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="415.0" y="236.0">Sitter accounts</text><rect x="20" y="200" width="170" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/><text class="t" x="105.0" y="228.0">Renewal emails</text><text class="s" x="105.0" y="247.0">reconfirm CPR etc.</text><path d="M190 72H330" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M415 104V200" fill="none" stroke="#000" marker-end="url(#ah)"/><path d="M105 104V200" fill="none" stroke="#000" marker-end="url(#ah)"/><text class="l" x="423" y="156" text-anchor="start">automated payouts</text></svg></figure></article></div></div></section>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs></svg>
+<footer id="contact"><div class="wrap">
+<h2>Say hello.</h2>
+<div class="links">
+<a class="btn" href="mailto:kvn.mao23@gmail.com">kvn.mao23@gmail.com</a>
+<a class="btn" href="https://github.com/kevinmao660" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/kevin-mao-56bbb320b/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+
+<div class="now">
+<div><small>Next</small>Member of Technical Staff Intern, Abridge</div>
+<div><small>Studying</small>B.S. Computer Science (AI &amp; ML), Duke</div>
+<div><small>On campus</small>HackDuke Co-Director, Product@Duke Co-President, Brownstone, Club Water Polo</div>
+</div>
+<section id="skills">
+<h2>Skills</h2>
+<dl class="skills">
+<dt class="label">Languages</dt><dd>Python, C/C++, Go, Java, TypeScript, JavaScript, SQL, Rust, R</dd>
+<dt class="label">Frameworks</dt><dd>FastAPI, Node.js, Fastify, GraphQL, Temporal, Graphile Worker, PyTorch, HuggingFace</dd>
+<dt class="label">Tools</dt><dd>Git, Docker, Kubernetes, Linux, GCP, AWS, PostgreSQL, Oracle, Redis, Jenkins, GitLab CI/CD</dd>
+<dt class="label">Coursework</dt><dd>Data Structures &amp; Algorithms, Distributed Systems, Databases, Design and Analysis of Algorithms, Operating Systems, Computer Architecture, Machine Learning, NLP, Linear Algebra</dd>
+</dl>
+</section>
+<p class="status">Durham, NC · <span id="clock"></span> ET · Last updated Dec 2026</p>
+</div></footer>
+<script>
+// Typing intro: a hidden copy holds the layout so nothing jumps while text appears.
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-type]'));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var jobs=els.map(function(el){
+    var text=el.tagName==='H1'?'Kevin\nMao':el.textContent;
+    var ghost=document.createElement('span'),live=document.createElement('span'),out=document.createElement('span');
+    ghost.className='ghost';ghost.innerHTML=el.innerHTML;live.className='live';
+    ghost.setAttribute('aria-hidden','false');live.setAttribute('aria-hidden','true');
+    out.style.whiteSpace='pre-wrap';live.appendChild(out);
+    el.textContent='';el.appendChild(ghost);el.appendChild(live);
+    return{text:text,out:out,live:live,speed:el.tagName==='H1'?110:14};
+  });
+  var cur=document.createElement('span');cur.className='cursor';var skip=false,j=0,i=0;
+  ['keydown','pointerdown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){skip=true},{once:true,passive:true})});
+  (function step(){
+    var job=jobs[j];job.live.appendChild(cur);
+    i=skip?job.text.length:i+1;job.out.textContent=job.text.slice(0,i);
+    if(i<job.text.length)return setTimeout(step,job.speed);
+    if(++j<jobs.length){i=0;setTimeout(step,skip?0:250)}
+  })();
+})();
+
+
+// Vertical scrolling drives each rail sideways on large screens.
+(function(){
+  var wide=matchMedia('(min-width:900px) and (min-height:620px)');
+  var rails=[].slice.call(document.querySelectorAll('.rail'));
+  function parts(r){return{t:r.querySelector('.track'),c:r.querySelector('.count'),n:r.querySelectorAll('.panel').length}}
+  function size(){
+    rails.forEach(function(r){
+      var p=parts(r);p.t.style.transform='';
+      r.style.height=wide.matches?(innerHeight-56)+(p.n-1)*innerHeight+'px':'';
+    });move();
+  }
+  function move(){
+    if(!wide.matches)return;
+    rails.forEach(function(r){
+      var p=parts(r),span=(p.n-1)*innerHeight;
+      var f=Math.min(1,Math.max(0,(56-r.getBoundingClientRect().top)/span));
+      p.t.style.transform='translate3d('+(-f*(p.n-1)*document.documentElement.clientWidth)+'px,0,0)';
+      p.c.textContent=(Math.round(f*(p.n-1))+1)+' / '+p.n+(f<.999?'  · keep scrolling →':'  · scroll down ↓');
+    });
+  }
+  rails.forEach(function(r){
+    r.addEventListener('focusin',function(e){
+      if(!wide.matches||!e.target.matches(':focus-visible'))return;
+      var i=[].indexOf.call(r.querySelectorAll('.panel'),e.target.closest('.panel'));
+      r.querySelector('.pin').scrollLeft=0;
+      scrollTo(0,r.offsetTop-56+i*innerHeight);
+    });
+  });
+  addEventListener('scroll',move,{passive:true});addEventListener('resize',size);size();
+})();
+
+// Diagrams draw themselves, scrambling nav links, live footer clock.
+(function(){
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var g=e.target;io.unobserve(g);g.getBoundingClientRect();g.classList.add('on');g.classList.remove('pre');
+    })},{threshold:.35});
+    [].forEach.call(document.querySelectorAll('.dg'),function(g){
+      var kids=[].filter.call(g.children,function(c){return c.tagName!=='defs'});
+      var step=Math.min(45,1800/kids.length);
+      kids.forEach(function(c,i){c.style.setProperty('--d',Math.round(i*step)+'ms');if(c.tagName==='path')c.setAttribute('pathLength','1')});
+      g.classList.add('drawable','pre');io.observe(g);
+    });
+  }
+  var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>';
+  [].forEach.call(document.querySelectorAll('nav a'),function(a){
+    var text=a.textContent,t;a.setAttribute('aria-label',text);
+    function run(){
+      if(calm)return;clearInterval(t);var i=0;a.style.width=a.offsetWidth+'px';
+      t=setInterval(function(){
+        i+=.5;
+        a.textContent=text.split('').map(function(c,n){return n<i?c:chars[Math.floor(Math.random()*chars.length)]}).join('');
+        if(i>=text.length){clearInterval(t);a.textContent=text;a.style.width=''}
+      },30);
+    }
+    a.addEventListener('mouseenter',run);a.addEventListener('focus',run);
+  });
+  var clock=document.getElementById('clock');
+  function tick(){clock.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})}
+  tick();setInterval(tick,15000);
+})();
+</script>
+</body>
+</html>
